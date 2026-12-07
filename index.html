@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ملاك.. من ياسين | ذكريات واعتذار</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FDF8F5',
+                        blush: '#F7E6E6',
+                        roseDust: '#D48C94',
+                        deepRose: '#8E3B46',
+                        warmGold: '#C8A26B',
+                        charcoal: '#3A2E32',
+                        parchment: '#FAF3E8',
+                        nightBg: '#0F0B15',
+                        nightCard: '#1A1225',
+                        nightRose: '#FB7185',
+                        nightGold: '#E6C280'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FDF8F5;
+            color: #3A2E32;
+            overflow-x: hidden;
+            transition: background-color 0.45s ease, color 0.45s ease;
+        }
+        html.dark body {
+            background-color: #0F0B15;
+            color: #F5EBEB;
+        }
+
+        /* Ambient Floating Petals / Hearts / Stars */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            animation: floatUp linear infinite;
+            transition: color 0.45s ease;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.45;
+            }
+            85% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.85s ease-out, transform 0.85s ease-out;
+        }
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Soft Paper / Parchment Texture */
+        .letter-paper {
+            background: linear-gradient(135deg, #FFFDFB 0%, #FAF0E6 100%);
+            box-shadow: 0 15px 35px -5px rgba(142, 59, 70, 0.12), 0 5px 15px -3px rgba(200, 162, 107, 0.15);
+            border: 1px solid rgba(200, 162, 107, 0.35);
+            transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+        }
+        html.dark .letter-paper {
+            background: linear-gradient(135deg, #1A1225 0%, #241833 100%);
+            box-shadow: 0 15px 40px -5px rgba(0, 0, 0, 0.65), 0 0 25px rgba(251, 113, 133, 0.08);
+            border: 1px solid rgba(230, 194, 128, 0.25);
+        }
+
+        /* Picture Frame Styling */
+        .art-frame {
+            background: #fff;
+            padding: 12px;
+            border-radius: 1.25rem;
+            box-shadow: 0 12px 30px rgba(58, 46, 50, 0.08);
+            border: 2px solid #EFE2D8;
+            transition: transform 0.35s ease, box-shadow 0.35s ease, background-color 0.45s ease, border-color 0.45s ease;
+        }
+        html.dark .art-frame {
+            background: #1A1225;
+            border-color: rgba(230, 194, 128, 0.25);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+        .art-frame:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 38px rgba(142, 59, 70, 0.16);
+        }
+        html.dark .art-frame:hover {
+            box-shadow: 0 18px 38px rgba(251, 113, 133, 0.18);
+        }
+
+        /* Gentle Heartbeat */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 2.2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-roseDust/30 selection:text-deepRose dark:selection:bg-nightRose/30 dark:selection:text-nightRose relative">
+
+    <!-- Ambient Floating Particles Container -->
+    <div id="particles-container" aria-hidden="true"></div>
+
+    <!-- Top Quick Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-cream/90 dark:bg-nightBg/90 backdrop-blur-md border-b border-roseDust/20 dark:border-nightGold/20 shadow-sm transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <a href="#top" class="flex items-center gap-2 text-deepRose dark:text-nightRose font-serif font-bold text-xl transition-colors">
+                <i class="fa-solid fa-feather-pointed text-warmGold dark:text-nightGold"></i>
+                <span>إلى ملاك.. من ياسين</span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 text-xs sm:text-sm font-medium text-charcoal/80 dark:text-cream/80">
+                <a href="#sec-poems" class="px-2.5 py-1.5 rounded-full hover:bg-blush dark:hover:bg-nightCard hover:text-deepRose dark:hover:text-nightRose transition">أشعاري</a>
+                <a href="#sec-poets" class="px-2.5 py-1.5 rounded-full hover:bg-blush dark:hover:bg-nightCard hover:text-deepRose dark:hover:text-nightRose transition">شعراء تحبهن</a>
+                <a href="#sec-drawings" class="px-2.5 py-1.5 rounded-full hover:bg-blush dark:hover:bg-nightCard hover:text-deepRose dark:hover:text-nightRose transition">رسمات ملاكي</a>
+                <a href="#sec-goals" class="px-2.5 py-1.5 rounded-full hover:bg-blush dark:hover:bg-nightCard hover:text-deepRose dark:hover:text-nightRose transition">أهدافنا</a>
+                <a href="#sec-pets" class="px-2.5 py-1.5 rounded-full hover:bg-blush dark:hover:bg-nightCard hover:text-deepRose dark:hover:text-nightRose transition">طلبية ملاك</a>
+                <a href="#sec-remember" class="px-2.5 py-1.5 rounded-full bg-deepRose/10 dark:bg-nightRose/15 text-deepRose dark:text-nightRose hover:bg-deepRose hover:text-white dark:hover:bg-nightRose dark:hover:text-nightBg transition">تذكّر</a>
+
+                <!-- Theme Toggle Button (Light / Dark Mode) -->
+                <button id="theme-toggle" onclick="toggleTheme()" aria-label="تبديل الوضع الفاتح والمظلم"
+                        class="mr-1 px-3 py-1.5 rounded-full bg-white dark:bg-nightCard border border-warmGold/40 dark:border-nightGold/30 text-charcoal dark:text-nightGold shadow-sm hover:shadow transition flex items-center gap-1.5 text-xs font-bold">
+                    <i id="theme-icon" class="fa-solid fa-moon text-deepRose dark:text-nightGold"></i>
+                    <span id="theme-label">الوضع المظلم</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header id="top" class="relative z-10 pt-14 pb-16 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/90 dark:bg-nightCard/90 border border-warmGold/40 dark:border-nightGold/30 shadow-sm mb-6 text-sm transition-colors">
+                <i class="fa-solid fa-heart text-deepRose dark:text-nightRose animate-heartbeat"></i>
+                <span class="font-serif text-lg font-bold text-deepRose dark:text-nightRose">إلى ملاك.. من ياسين</span>
+                <i class="fa-solid fa-heart text-deepRose dark:text-nightRose animate-heartbeat"></i>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-deepRose dark:text-nightRose leading-tight mb-5 transition-colors">
+                ذكرياتٌ لا تذبل... واعتذارٌ من أعماق القلب
+            </h1>
+            <p class="font-serif text-xl sm:text-2xl text-charcoal/80 dark:text-cream/80 italic max-w-2xl mx-auto leading-relaxed transition-colors">
+                "جمعتُ لكِ هنا ما تبقى من نوركِ في أيامي، عسى أن تشفع لي حروفي وذكرياتنا عن كل لحظةٍ أخطأتُ فيها بحق قلبكِ."
+            </p>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-4 space-y-24 pb-24">
+
+        <!-- ========================================================= -->
+        <!-- القسم الأول: أشعاري (poem.jpg) -->
+        <!-- ========================================================= -->
+        <section id="sec-poems" class="scroll-mt-24 reveal-section">
+            <div class="text-center mb-10">
+                <span class="text-warmGold dark:text-nightGold font-bold tracking-wider text-sm block mb-1">القسم الأول</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepRose dark:text-nightRose">أشعاري</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-transparent via-warmGold dark:via-nightGold to-transparent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto space-y-8">
+                <!-- Artistic Frame for poem.jpg -->
+                <div class="art-frame">
+                    <div class="relative overflow-hidden rounded-xl bg-parchment dark:bg-nightBg/70 min-h-[260px] flex items-center justify-center transition-colors">
+                        <img src="poem.jpg"
+                             alt="صورة شعري المكتوب بخط اليد لملاك"
+                             class="w-full max-h-[540px] object-contain rounded-lg"
+                             onerror="this.style.display='none'; document.getElementById('poem-fallback').classList.remove('hidden');">
+
+                        <!-- Graceful Fallback if poem.jpg is not placed in folder yet -->
+                        <div id="poem-fallback" class="hidden text-center p-10 space-y-3">
+                            <div class="w-16 h-16 rounded-full bg-blush dark:bg-nightRose/20 text-deepRose dark:text-nightRose flex items-center justify-center mx-auto text-2xl shadow-sm">
+                                <i class="fa-solid fa-feather-pointed"></i>
+                            </div>
+                            <p class="font-serif text-2xl text-deepRose dark:text-nightRose font-bold">ورقة شعري إلى ملاك</p>
+                            <p class="text-xs sm:text-sm text-charcoal/65 dark:text-cream/65 max-w-md mx-auto">
+                                ضع صورة الشعر باسم <code class="bg-white dark:bg-nightCard px-2 py-0.5 rounded border border-roseDust/30 dark:border-nightGold/30 text-deepRose dark:text-nightGold font-mono">poem.jpg</code> في نفس مجلد الموقع لتظهر هنا تلقائياً.
+                            </p>
+                        </div>
+                    </div>
+                    <p class="text-center text-xs text-charcoal/65 dark:text-cream/65 mt-3 font-medium">
+                        <i class="fa-solid fa-pen-nib text-warmGold dark:text-nightGold ml-1"></i> بخط يدي ومشاعري... كلماتٌ كُتبت لأجلكِ وحدكِ
+                    </p>
+                </div>
+
+                <!-- Poetic Dialogue Card Underneath -->
+                <div class="letter-paper rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                    <div class="absolute top-4 left-6 text-roseDust/20 dark:text-nightRose/15 text-6xl font-serif select-none">”</div>
+
+                    <div class="space-y-6 relative z-10">
+                        <!-- Malak's Line -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-blush dark:bg-nightRose/20 border border-roseDust/40 dark:border-nightRose/30 flex items-center justify-center shrink-0 text-deepRose dark:text-nightRose font-bold shadow-sm">
+                                <i class="fa-solid fa-moon"></i>
+                            </div>
+                            <div class="bg-white/95 dark:bg-nightBg/80 border border-roseDust/25 dark:border-nightRose/25 rounded-2xl rounded-tr-none px-5 py-3.5 shadow-sm transition-colors">
+                                <span class="text-xs font-bold text-deepRose dark:text-nightRose block mb-1">قالت ملاك :</span>
+                                <p class="font-serif text-xl sm:text-2xl text-charcoal dark:text-cream font-bold">تصبح على خير</p>
+                            </div>
+                        </div>
+
+                        <!-- Yassen's Reply -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-full bg-warmGold/20 dark:bg-nightGold/20 border border-warmGold/50 dark:border-nightGold/40 flex items-center justify-center shrink-0 text-warmGold dark:text-nightGold font-bold shadow-sm">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <div class="bg-gradient-to-br from-white to-blush/40 dark:from-nightBg/90 dark:to-nightCard border border-warmGold/35 dark:border-nightGold/30 rounded-2xl rounded-tr-none p-6 sm:p-8 shadow-sm w-full transition-colors">
+                                <span class="text-xs font-bold text-warmGold dark:text-nightGold block mb-3">قلت لها :</span>
+                                <div class="font-serif text-xl sm:text-2xl text-charcoal dark:text-cream/95 leading-loose space-y-3">
+                                    <p>أنت الخير في صبحي، وأنت النور في أيامي، وأنت القمر الذي تهتدي به روحي في عتمة ظلامي.</p>
+                                    <p>يا ملاك، يا بهجة الروح، ويا سكينة الفؤاد، يا من سكنت النفس دون موعد أو ميعاد.</p>
+                                    <p>أراك قمرا، وكل الأقمار دونك لا تضاهي، وأراك روحا، وكل الأرواح دونك لا تباهي.</p>
+                                    <p class="text-deepRose dark:text-nightRose font-bold">لك في القلب منزلة تعلو على كل الكلام، فأنت خير العمر، وأجمل ما أضاء لي أيامي.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- القسم الثاني: شعراء تحبهن ملاكي (4 Videos) -->
+        <!-- ========================================================= -->
+        <section id="sec-poets" class="scroll-mt-24 reveal-section">
+            <div class="text-center mb-10">
+                <span class="text-warmGold dark:text-nightGold font-bold tracking-wider text-sm block mb-1">القسم الثاني</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepRose dark:text-nightRose">شعراء تحبهن ملاكي</h2>
+                <p class="text-charcoal/70 dark:text-cream/70 text-sm sm:text-base mt-2">أصواتٌ وقصائد أحببتِها، فصارت جزءاً من ذكرياتي معكِ</p>
+                <div class="w-20 h-1 bg-gradient-to-r from-transparent via-warmGold dark:via-nightGold to-transparent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Poet 1: ali_rashm.mp4 -->
+                <div class="bg-white dark:bg-nightCard rounded-3xl p-5 border border-roseDust/25 dark:border-nightGold/20 shadow-md hover:shadow-lg transition-colors">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-blush dark:bg-nightRose/20 text-deepRose dark:text-nightRose font-bold flex items-center justify-center text-sm">١</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal dark:text-cream">الشاعر علي رشم</h3>
+                        </div>
+                        <i class="fa-solid fa-feather text-warmGold dark:text-nightGold"></i>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-charcoal to-[#251D20] aspect-video flex items-center justify-center border border-roseDust/25 dark:border-nightGold/20 shadow-inner">
+                        <video controls preload="metadata" class="w-full h-full object-cover"
+                               onerror="this.style.display='none'; document.getElementById('vid-fb-1').classList.remove('hidden');">
+                            <source src="ali_rashm.mp4" type="video/mp4">
+                        </video>
+                        <div id="vid-fb-1" class="hidden text-center p-6 text-cream/90 space-y-2">
+                            <div class="w-12 h-12 rounded-full bg-deepRose/80 flex items-center justify-center mx-auto text-white text-lg">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                            <p class="font-serif text-lg">قصيدة للشاعر علي رشم</p>
+                            <p class="text-xs text-cream/65">اسم الملف المطلوب: <code class="text-warmGold font-mono">ali_rashm.mp4</code></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Poet 2: sabeeh_sameer.mp4 -->
+                <div class="bg-white dark:bg-nightCard rounded-3xl p-5 border border-roseDust/25 dark:border-nightGold/20 shadow-md hover:shadow-lg transition-colors">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-blush dark:bg-nightRose/20 text-deepRose dark:text-nightRose font-bold flex items-center justify-center text-sm">٢</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal dark:text-cream">الشاعر صبيح سمير</h3>
+                        </div>
+                        <i class="fa-solid fa-feather text-warmGold dark:text-nightGold"></i>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-charcoal to-[#251D20] aspect-video flex items-center justify-center border border-roseDust/25 dark:border-nightGold/20 shadow-inner">
+                        <video controls preload="metadata" class="w-full h-full object-cover"
+                               onerror="this.style.display='none'; document.getElementById('vid-fb-2').classList.remove('hidden');">
+                            <source src="sabeeh_sameer.mp4" type="video/mp4">
+                        </video>
+                        <div id="vid-fb-2" class="hidden text-center p-6 text-cream/90 space-y-2">
+                            <div class="w-12 h-12 rounded-full bg-deepRose/80 flex items-center justify-center mx-auto text-white text-lg">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                            <p class="font-serif text-lg">قصيدة للشاعر صبيح سمير</p>
+                            <p class="text-xs text-cream/65">اسم الملف المطلوب: <code class="text-warmGold font-mono">sabeeh_sameer.mp4</code></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Poet 3: mohammed_farhan.mp4 -->
+                <div class="bg-white dark:bg-nightCard rounded-3xl p-5 border border-roseDust/25 dark:border-nightGold/20 shadow-md hover:shadow-lg transition-colors">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-blush dark:bg-nightRose/20 text-deepRose dark:text-nightRose font-bold flex items-center justify-center text-sm">٣</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal dark:text-cream">الشاعر محمد فرحان</h3>
+                        </div>
+                        <i class="fa-solid fa-feather text-warmGold dark:text-nightGold"></i>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-charcoal to-[#251D20] aspect-video flex items-center justify-center border border-roseDust/25 dark:border-nightGold/20 shadow-inner">
+                        <video controls preload="metadata" class="w-full h-full object-cover"
+                               onerror="this.style.display='none'; document.getElementById('vid-fb-3').classList.remove('hidden');">
+                            <source src="mohammed_farhan.mp4" type="video/mp4">
+                        </video>
+                        <div id="vid-fb-3" class="hidden text-center p-6 text-cream/90 space-y-2">
+                            <div class="w-12 h-12 rounded-full bg-deepRose/80 flex items-center justify-center mx-auto text-white text-lg">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                            <p class="font-serif text-lg">قصيدة للشاعر محمد فرحان</p>
+                            <p class="text-xs text-cream/65">اسم الملف المطلوب: <code class="text-warmGold font-mono">mohammed_farhan.mp4</code></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Poet 4: hussein_aldahilam.mp4 -->
+                <div class="bg-white dark:bg-nightCard rounded-3xl p-5 border border-roseDust/25 dark:border-nightGold/20 shadow-md hover:shadow-lg transition-colors">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-blush dark:bg-nightRose/20 text-deepRose dark:text-nightRose font-bold flex items-center justify-center text-sm">٤</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal dark:text-cream">الشاعر حسين آل دهيلم</h3>
+                        </div>
+                        <i class="fa-solid fa-feather text-warmGold dark:text-nightGold"></i>
+                    </div>
+                    <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-charcoal to-[#251D20] aspect-video flex items-center justify-center border border-roseDust/25 dark:border-nightGold/20 shadow-inner">
+                        <video controls preload="metadata" class="w-full h-full object-cover"
+                               onerror="this.style.display='none'; document.getElementById('vid-fb-4').classList.remove('hidden');">
+                            <source src="hussein_aldahilam.mp4" type="video/mp4">
+                        </video>
+                        <div id="vid-fb-4" class="hidden text-center p-6 text-cream/90 space-y-2">
+                            <div class="w-12 h-12 rounded-full bg-deepRose/80 flex items-center justify-center mx-auto text-white text-lg">
+                                <i class="fa-solid fa-film"></i>
+                            </div>
+                            <p class="font-serif text-lg">قصيدة للشاعر حسين آل دهيلم</p>
+                            <p class="text-xs text-cream/65">اسم الملف المطلوب: <code class="text-warmGold font-mono">hussein_aldahilam.mp4</code></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- القسم الثالث: رسمات ملاكي (art1.jpg, art2.jpg, art3.jpg) -->
+        <!-- ========================================================= -->
+        <section id="sec-drawings" class="scroll-mt-24 reveal-section">
+            <div class="text-center mb-10">
+                <span class="text-warmGold dark:text-nightGold font-bold tracking-wider text-sm block mb-1">القسم الثالث</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepRose dark:text-nightRose">رسمات ملاكي</h2>
+                <p class="text-charcoal/70 dark:text-cream/70 text-sm sm:text-base mt-2">لوحاتٌ لامستها أناملكِ الرقيقة... أحتفظ بها كأغلى كنوزي</p>
+                <div class="w-20 h-1 bg-gradient-to-r from-transparent via-warmGold dark:via-nightGold to-transparent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Drawing 1: art1.jpg -->
+                <div class="art-frame">
+                    <div class="relative rounded-xl overflow-hidden bg-parchment dark:bg-nightBg/70 aspect-[4/5] group cursor-pointer flex items-center justify-center transition-colors"
+                         onclick="openLightbox('art1.jpg', 'الرسمة الأولى من أنامل ملاكي')">
+                        <img src="art1.jpg"
+                             alt="رسمة ملاك الأولى"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.style.display='none'; document.getElementById('art-fb-1').classList.remove('hidden');">
+
+                        <div id="art-fb-1" class="hidden text-center p-6 space-y-2">
+                            <i class="fa-solid fa-palette text-3xl text-roseDust dark:text-nightRose"></i>
+                            <p class="font-serif text-lg font-bold text-deepRose dark:text-nightRose">الرسمة الأولى</p>
+                            <p class="text-xs text-charcoal/60 dark:text-cream/60">ضع الصورة باسم <code class="font-mono text-deepRose dark:text-nightGold">art1.jpg</code></p>
+                        </div>
+
+                        <div class="absolute inset-0 bg-charcoal/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-white/95 dark:bg-nightCard/95 text-charcoal dark:text-cream px-3.5 py-1.5 rounded-full text-xs font-bold shadow">
+                                <i class="fa-solid fa-magnifying-glass-plus ml-1 text-deepRose dark:text-nightRose"></i> تكبير اللوحة
+                            </span>
+                        </div>
+                    </div>
+                    <p class="font-serif text-lg font-bold text-charcoal dark:text-cream text-center pt-3">اللوحة الأولى</p>
+                </div>
+
+                <!-- Drawing 2: art2.jpg -->
+                <div class="art-frame">
+                    <div class="relative rounded-xl overflow-hidden bg-parchment dark:bg-nightBg/70 aspect-[4/5] group cursor-pointer flex items-center justify-center transition-colors"
+                         onclick="openLightbox('art2.jpg', 'الرسمة الثانية من أنامل ملاكي')">
+                        <img src="art2.jpg"
+                             alt="رسمة ملاك الثانية"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.style.display='none'; document.getElementById('art-fb-2').classList.remove('hidden');">
+
+                        <div id="art-fb-2" class="hidden text-center p-6 space-y-2">
+                            <i class="fa-solid fa-palette text-3xl text-roseDust dark:text-nightRose"></i>
+                            <p class="font-serif text-lg font-bold text-deepRose dark:text-nightRose">الرسمة الثانية</p>
+                            <p class="text-xs text-charcoal/60 dark:text-cream/60">ضع الصورة باسم <code class="font-mono text-deepRose dark:text-nightGold">art2.jpg</code></p>
+                        </div>
+
+                        <div class="absolute inset-0 bg-charcoal/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-white/95 dark:bg-nightCard/95 text-charcoal dark:text-cream px-3.5 py-1.5 rounded-full text-xs font-bold shadow">
+                                <i class="fa-solid fa-magnifying-glass-plus ml-1 text-deepRose dark:text-nightRose"></i> تكبير اللوحة
+                            </span>
+                        </div>
+                    </div>
+                    <p class="font-serif text-lg font-bold text-charcoal dark:text-cream text-center pt-3">اللوحة الثانية</p>
+                </div>
+
+                <!-- Drawing 3: art3.jpg -->
+                <div class="art-frame">
+                    <div class="relative rounded-xl overflow-hidden bg-parchment dark:bg-nightBg/70 aspect-[4/5] group cursor-pointer flex items-center justify-center transition-colors"
+                         onclick="openLightbox('art3.jpg', 'الرسمة الثالثة من أنامل ملاكي')">
+                        <img src="art3.jpg"
+                             alt="رسمة ملاك الثالثة"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.style.display='none'; document.getElementById('art-fb-3').classList.remove('hidden');">
+
+                        <div id="art-fb-3" class="hidden text-center p-6 space-y-2">
+                            <i class="fa-solid fa-palette text-3xl text-roseDust dark:text-nightRose"></i>
+                            <p class="font-serif text-lg font-bold text-deepRose dark:text-nightRose">الرسمة الثالثة</p>
+                            <p class="text-xs text-charcoal/60 dark:text-cream/60">ضع الصورة باسم <code class="font-mono text-deepRose dark:text-nightGold">art3.jpg</code></p>
+                        </div>
+
+                        <div class="absolute inset-0 bg-charcoal/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <span class="bg-white/95 dark:bg-nightCard/95 text-charcoal dark:text-cream px-3.5 py-1.5 rounded-full text-xs font-bold shadow">
+                                <i class="fa-solid fa-magnifying-glass-plus ml-1 text-deepRose dark:text-nightRose"></i> تكبير اللوحة
+                            </span>
+                        </div>
+                    </div>
+                    <p class="font-serif text-lg font-bold text-charcoal dark:text-cream text-center pt-3">اللوحة الثالثة</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- القسم الرابع: أهداف ملاكي وياي (الشطرنج) -->
+        <!-- ========================================================= -->
+        <section id="sec-goals" class="scroll-mt-24 reveal-section">
+            <div class="text-center mb-10">
+                <span class="text-warmGold dark:text-nightGold font-bold tracking-wider text-sm block mb-1">القسم الرابع</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepRose dark:text-nightRose">أهداف ملاكي وياي</h2>
+                <p class="text-charcoal/70 dark:text-cream/70 text-sm sm:text-base mt-2">حلمنا الجميل معاً... رقعة الشطرنج التي تجمعنا</p>
+                <div class="w-20 h-1 bg-gradient-to-r from-transparent via-warmGold dark:via-nightGold to-transparent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="bg-white dark:bg-nightCard rounded-3xl p-6 sm:p-10 border border-warmGold/35 dark:border-nightGold/25 shadow-lg transition-colors">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Romantic Chess Story & Goal Description -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warmGold/15 dark:bg-nightGold/15 text-warmGold dark:text-nightGold font-bold text-sm">
+                            <i class="fa-solid fa-chess-queen"></i>
+                            <span>الشطرنج... حلمنا المشترك</span>
+                        </div>
+
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal dark:text-cream leading-snug">
+                            أنتِ الملكة على الرقعة، وأنا الملك الذي لا يكتمل إلا بقربكِ
+                        </h3>
+
+                        <p class="text-charcoal/80 dark:text-cream/80 leading-relaxed text-base">
+                            من أجمل أهدافنا التي حلمنا بها معاً أن نجلس أمام رقعة <strong>الشطرنج</strong>؛ نتعلم خطواتها سوياً، نتبادل النقلات بابتسامة، ونصنع من كل مباراة ذكرى جميلة. أمنيتي أن يجمعنا هذا الهدف قريباً، ففي هذه اللعبة لا يوجد خاسر بيننا لأن وجودكِ أمامي هو الفوز الحقيقي.
+                        </p>
+
+                        <div class="bg-parchment dark:bg-nightBg/75 rounded-2xl p-4 border border-warmGold/25 dark:border-nightGold/20 space-y-1.5 transition-colors">
+                            <div class="flex items-center gap-2 text-deepRose dark:text-nightRose font-bold text-sm">
+                                <i class="fa-solid fa-chess-knight"></i>
+                                <span>رسالة من الرقعة:</span>
+                            </div>
+                            <p id="chess-status" class="font-serif text-lg text-charcoal/90 dark:text-cream/90">
+                                اضغطي على أي قطعة شطرنج لتحريكها أو قراءة رسالتها اللطيفة ✨
+                            </p>
+                        </div>
+
+                        <div class="pt-1">
+                            <button onclick="resetMiniChess()" class="px-4 py-2 rounded-full bg-deepRose dark:bg-nightRose text-white dark:text-nightBg text-xs sm:text-sm font-bold hover:opacity-90 transition shadow-sm inline-flex items-center gap-2">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>إعادة ترتيب الرقعة</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Aesthetic 8x8 Chessboard -->
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <div class="p-3 sm:p-4 rounded-2xl bg-gradient-to-br from-warmGold/40 to-roseDust/30 dark:from-nightGold/30 dark:to-nightRose/20 shadow-inner border border-warmGold/50 dark:border-nightGold/30">
+                            <div id="mini-chessboard" class="grid grid-cols-8 w-72 h-72 sm:w-80 sm:h-80 rounded-xl overflow-hidden shadow-md border-2 border-charcoal/20 dark:border-nightGold/30 select-none">
+                                <!-- Generated dynamically via JS -->
+                            </div>
+                        </div>
+                        <p class="text-xs text-charcoal/55 dark:text-cream/60 mt-3 text-center">
+                            رقعة شطرنج تفاعلية رمزية لـ <strong>ملاك & ياسين</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- القسم الخامس: طلبية ملاك لم تصل (pet1.jpg, pet2.jpg) -->
+        <!-- ========================================================= -->
+        <section id="sec-pets" class="scroll-mt-24 reveal-section">
+            <div class="text-center mb-10">
+                <span class="text-warmGold dark:text-nightGold font-bold tracking-wider text-sm block mb-1">القسم الخامس</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepRose dark:text-nightRose">طلبية ملاك لم تصل (أجمل حيوانات مفضلة بينا)</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-transparent via-warmGold dark:via-nightGold to-transparent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-8">
+                <!-- Cute Story Card about the Cockatiel Order -->
+                <div class="letter-paper rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush dark:bg-nightRose/20 text-deepRose dark:text-nightRose font-bold text-xs sm:text-sm mb-4">
+                        <i class="fa-solid fa-dove"></i>
+                        <span>وعدٌ لطيف لم يكتمل بعد</span>
+                        <i class="fa-solid fa-heart text-xs"></i>
+                    </div>
+                    <p class="font-serif text-xl sm:text-2xl text-charcoal dark:text-cream leading-relaxed max-w-2xl mx-auto">
+                        "طلبت مني ملاك أن أوصل لها الكوكتيل مالتي... طلبية حبٌّ لطيفة لم تصل بعد، لكنها بقيت أجمل ذكرى وأحنّ تفاصيلنا المشتركة."
+                    </p>
+                </div>
+
+                <!-- Two Framed Photos for Cockatiels (pet1.jpg & pet2.jpg) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+                    <!-- Pet Photo 1: pet1.jpg -->
+                    <div class="art-frame">
+                        <div class="relative rounded-xl overflow-hidden bg-parchment dark:bg-nightBg/70 aspect-[4/4] group cursor-pointer flex items-center justify-center transition-colors"
+                             onclick="openLightbox('pet1.jpg', 'الكوكتيل الأول — طلبية ملاك المنتظرة')">
+                            <img src="pet1.jpg"
+                                 alt="صورة الكوكتيل الأول"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                 onerror="this.style.display='none'; document.getElementById('pet-fb-1').classList.remove('hidden');">
+
+                            <div id="pet-fb-1" class="hidden text-center p-6 space-y-2">
+                                <div class="w-14 h-14 rounded-full bg-blush dark:bg-nightRose/20 text-deepRose dark:text-nightRose flex items-center justify-center mx-auto text-2xl">
+                                    <i class="fa-solid fa-dove"></i>
+                                </div>
+                                <p class="font-serif text-lg font-bold text-deepRose dark:text-nightRose">الصورة الأولى للكوكتيل</p>
+                                <p class="text-xs text-charcoal/60 dark:text-cream/60">ضع الصورة باسم <code class="font-mono text-deepRose dark:text-nightGold">pet1.jpg</code></p>
+                            </div>
+
+                            <div class="absolute inset-0 bg-charcoal/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                <span class="bg-white/95 dark:bg-nightCard/95 text-charcoal dark:text-cream px-3.5 py-1.5 rounded-full text-xs font-bold shadow">
+                                    <i class="fa-solid fa-magnifying-glass-plus ml-1 text-deepRose dark:text-nightRose"></i> تكبير الصورة
+                                </span>
+                            </div>
+                        </div>
+                        <p class="font-serif text-lg font-bold text-charcoal dark:text-cream text-center pt-3">
+                            <i class="fa-solid fa-feather text-warmGold dark:text-nightGold ml-1.5 text-sm"></i> الكوكتيل الأول
+                        </p>
+                    </div>
+
+                    <!-- Pet Photo 2: pet2.jpg -->
+                    <div class="art-frame">
+                        <div class="relative rounded-xl overflow-hidden bg-parchment dark:bg-nightBg/70 aspect-[4/4] group cursor-pointer flex items-center justify-center transition-colors"
+                             onclick="openLightbox('pet2.jpg', 'الكوكتيل الثاني — أجمل حيواناتنا المفضلة')">
+                            <img src="pet2.jpg"
+                                 alt="صورة الكوكتيل الثاني"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                 onerror="this.style.display='none'; document.getElementById('pet-fb-2').classList.remove('hidden');">
+
+                            <div id="pet-fb-2" class="hidden text-center p-6 space-y-2">
+                                <div class="w-14 h-14 rounded-full bg-blush dark:bg-nightRose/20 text-deepRose dark:text-nightRose flex items-center justify-center mx-auto text-2xl">
+                                    <i class="fa-solid fa-dove"></i>
+                                </div>
+                                <p class="font-serif text-lg font-bold text-deepRose dark:text-nightRose">الصورة الثانية للكوكتيل</p>
+                                <p class="text-xs text-charcoal/60 dark:text-cream/60">ضع الصورة باسم <code class="font-mono text-deepRose dark:text-nightGold">pet2.jpg</code></p>
+                            </div>
+
+                            <div class="absolute inset-0 bg-charcoal/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                <span class="bg-white/95 dark:bg-nightCard/95 text-charcoal dark:text-cream px-3.5 py-1.5 rounded-full text-xs font-bold shadow">
+                                    <i class="fa-solid fa-magnifying-glass-plus ml-1 text-deepRose dark:text-nightRose"></i> تكبير الصورة
+                                </span>
+                            </div>
+                        </div>
+                        <p class="font-serif text-lg font-bold text-charcoal dark:text-cream text-center pt-3">
+                            <i class="fa-solid fa-feather text-warmGold dark:text-nightGold ml-1.5 text-sm"></i> الكوكتيل الثاني
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- القسم السادس: تذكّر (Apology & Regret Letter) -->
+        <!-- ========================================================= -->
+        <section id="sec-remember" class="scroll-mt-24 reveal-section">
+            <div class="text-center mb-10">
+                <span class="text-warmGold dark:text-nightGold font-bold tracking-wider text-sm block mb-1">القسم السادس</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-deepRose dark:text-nightRose">تذكّر</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-transparent via-warmGold dark:via-nightGold to-transparent mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="letter-paper rounded-3xl p-8 sm:p-12 md:p-14 relative shadow-xl border-2 border-warmGold/40 dark:border-nightGold/30">
+                    <!-- Decorative Top Icons -->
+                    <div class="flex justify-between items-center text-warmGold/65 dark:text-nightGold/70 mb-6">
+                        <i class="fa-solid fa-envelope-open-text text-2xl"></i>
+                        <span class="font-serif text-sm tracking-widest text-deepRose/75 dark:text-nightRose/80">مخطوطة اعتذار واشتياق</span>
+                        <i class="fa-solid fa-heart text-2xl text-deepRose/65 dark:text-nightRose animate-heartbeat"></i>
+                    </div>
+
+                    <!-- Exact User Text -->
+                    <div class="font-serif text-2xl sm:text-3xl text-charcoal dark:text-cream leading-[2.1] text-center space-y-4">
+                        <p>
+                            تذكري ايامنا الذي ذهبت حبا بكِ... انا لم اتغير الا في كلامي.. الا ان مشاعري تهب اليك.
+                        </p>
+                        <p>
+                            الا تذكرين اشاعري؟ الا تذكرين اشتياقي. انا لم اعتب الا على نفسي... رحلتِ دون وداع وبقيت انا بلهفة الاشتياق.
+                        </p>
+                        <p>
+                            الا ان حبي لكِ كعاصفة بل اقوى.. لان عاصفة تذهب وحبي لم يذهب
+                        </p>
+                        <p class="text-deepRose dark:text-nightRose font-bold pt-2">
+                            تذكري ما بقي من ايامنه... احبكِ
+                        </p>
+                    </div>
+
+                    <!-- Signature & Love Pulse Action (No Print Button) -->
+                    <div class="mt-10 pt-6 border-t border-warmGold/30 dark:border-nightGold/25 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-center sm:text-right">
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-deepRose dark:text-nightRose">
+                                المحب الذي لم ينسَ.. ياسين
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-center">
+                            <button onclick="sendLoveBurst()" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-deepRose to-roseDust dark:from-nightRose dark:to-[#E11D48] text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition flex items-center gap-2">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>نبضة اعتذار</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-white/80 dark:bg-nightCard/80 border-t border-roseDust/25 dark:border-nightGold/20 py-8 px-4 text-center transition-colors">
+        <div class="max-w-3xl mx-auto space-y-2">
+            <p class="font-serif text-xl text-deepRose dark:text-nightRose font-bold">
+                إلى ملاك.. من ياسين
+            </p>
+            <p class="text-xs text-charcoal/60 dark:text-cream/60">
+                كل حرفٍ هنا يحمل ذكرى، وكل ذكرى تحمل اعتذاراً وحباً لا ينتهي.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal for Viewing Malak's Drawings -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-charcoal/85 dark:bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-3xl w-full bg-white dark:bg-nightCard rounded-3xl p-4 sm:p-6 shadow-2xl border border-transparent dark:border-nightGold/25" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-3 -left-3 w-10 h-10 rounded-full bg-deepRose dark:bg-nightRose text-white dark:text-nightBg flex items-center justify-center shadow-lg hover:scale-105 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="معاينة الرسمة" class="w-full max-h-[75vh] object-contain rounded-2xl bg-parchment dark:bg-nightBg">
+            <p id="lightbox-caption" class="text-center font-serif text-xl text-deepRose dark:text-nightRose font-bold mt-4"></p>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-charcoal dark:bg-nightCard text-cream px-5 py-3 rounded-2xl shadow-xl border border-warmGold/40 dark:border-nightGold/40 flex items-center gap-3 text-sm">
+            <i class="fa-solid fa-heart text-roseDust dark:text-nightRose"></i>
+            <span id="toast-message">رسالة لطيفة</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 0. Light / Dark Mode Theme Management
+        // ==========================================
+        function applyTheme(isDark) {
+            const htmlEl = document.documentElement;
+            const iconEl = document.getElementById('theme-icon');
+            const labelEl = document.getElementById('theme-label');
+
+            if (isDark) {
+                htmlEl.classList.add('dark');
+                if (iconEl) iconEl.className = 'fa-solid fa-sun text-nightGold';
+                if (labelEl) labelEl.textContent = 'الوضع الفاتح';
+            } else {
+                htmlEl.classList.remove('dark');
+                if (iconEl) iconEl.className = 'fa-solid fa-moon text-deepRose';
+                if (labelEl) labelEl.textContent = 'الوضع المظلم';
+            }
+            // Re-render chessboard to update square tones smoothly
+            if (typeof renderChessboard === 'function') {
+                renderChessboard();
+            }
+        }
+
+        function toggleTheme() {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            const nextDark = !isCurrentlyDark;
+            localStorage.setItem('malak_theme', nextDark ? 'dark' : 'light');
+            applyTheme(nextDark);
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('malak_theme');
+            applyTheme(savedTheme === 'dark');
+        }
+
+        // ==========================================
+        // 1. Ambient Floating Hearts & Petals
+        // ==========================================
+        function createFloatingParticles() {
+            const container = document.getElementById('particles-container');
+            const icons = ['fa-heart', 'fa-feather-pointed', 'fa-star'];
+            const colors = ['#D48C94', '#C8A26B', '#FB7185'];
+
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('i');
+                const randomIcon = icons[i % icons.length];
+                const randomColor = colors[i % colors.length];
+                el.className = `fa-solid ${randomIcon} floating-particle`;
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.color = randomColor;
+                el.style.fontSize = `${Math.random() * 14 + 10}px`;
+                el.style.animationDuration = `${Math.random() * 12 + 12}s`;
+                el.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(el);
+            }
+        }
+
+        // ==========================================
+        // 2. Scroll Reveal Effect
+        // ==========================================
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-section').forEach(sec => observer.observe(sec));
+        }
+
+        // ==========================================
+        // 3. Custom Toast Notification
+        // ==========================================
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // ==========================================
+        // 4. Lightbox for Malak's Drawings
+        // ==========================================
+        function openLightbox(imgSrc, captionText) {
+            const modal = document.getElementById('lightbox-modal');
+            const modalImg = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+
+            modalImg.src = imgSrc;
+            caption.textContent = captionText;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 5. Interactive 8x8 Chessboard (Goals Together)
+        // ==========================================
+        const initialBoard = [
+            ['♜','♞','♝','♛','♚','♝','♞','♜'],
+            ['♟','♟','♟','♟','♟','♟','♟','♟'],
+            ['','','','','','','',''],
+            ['','','','','','','',''],
+            ['','','','','','','',''],
+            ['','','','','','','',''],
+            ['♙','♙','♙','♙','♙','♙','♙','♙'],
+            ['♖','♘','♗','♕','♔','♗','♘','♖']
+        ];
+
+        const pieceMessages = {
+            '♕': 'الملكة (ملاك): أجمل وأقوى قطعة على رقعة حياتي كلها 👑',
+            '♛': 'الملكة (ملاك): حضوركِ يملأ الرقعة نوراً وهيبة ✨',
+            '♔': 'الملك (ياسين): لا يكتمل وجوده إلا بجانب ملكته ملاك ❤️',
+            '♚': 'الملك (ياسين): ينتظر جولتنا القادمة معاً بشوق 🤍',
+            '♘': 'الحصان: يقفز فوق كل العثرات ليصل إلى قلبكِ ♞',
+            '♞': 'الحصان: خطواتنا معاً ستتجاوز كل الصعاب ✨',
+            '♗': 'الفيل: يسير بوضوح وثبات نحو حلمنا المشترك 💫',
+            '♝': 'الفيل: طريقنا واضح ما دمتِ بجانبي 🌹',
+            '♖': 'القلعة: حصنٌ من الذكريات الجميلة التي لا تُنسى 🏰',
+            '♜': 'القلعة: حبٌ راسخ كالجبال لا تهزه الرياح 🤍',
+            '♙': 'الجندي: كل خطوة صغيرة تقربنا من تحقيق أهدافنا معاً 🌸',
+            '♟': 'الجندي: بداية كل حلم جميل خطوة نخطوها سوياً 🌸'
+        };
+
+        let boardState = JSON.parse(JSON.stringify(initialBoard));
+        let selectedCell = null;
+
+        function renderChessboard() {
+            const boardEl = document.getElementById('mini-chessboard');
+            if (!boardEl) return;
+            boardEl.innerHTML = '';
+            const isDarkMode = document.documentElement.classList.contains('dark');
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const cell = document.createElement('div');
+                    const isDarkSquare = (r + c) % 2 === 1;
+                    const isSelected = selectedCell && selectedCell.r === r && selectedCell.c === c;
+
+                    let squareStyle = '';
+                    if (isSelected) {
+                        squareStyle = 'bg-roseDust dark:bg-nightRose text-white ring-2 ring-deepRose';
+                    } else if (isDarkMode) {
+                        squareStyle = isDarkSquare
+                            ? 'bg-[#362447] text-nightGold hover:bg-[#452e59]'
+                            : 'bg-[#22172E] text-nightRose hover:bg-[#2c1e3b]';
+                    } else {
+                        squareStyle = isDarkSquare
+                            ? 'bg-[#D9B99B] text-charcoal hover:bg-[#cfa885]'
+                            : 'bg-[#FDF6EE] text-deepRose hover:bg-blush';
+                    }
+
+                    cell.className = `flex items-center justify-center text-xl sm:text-2xl cursor-pointer transition-colors ${squareStyle}`;
+                    cell.textContent = boardState[r][c];
+                    cell.onclick = () => handleCellClick(r, c);
+                    boardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function handleCellClick(r, c) {
+            const statusEl = document.getElementById('chess-status');
+            const clickedPiece = boardState[r][c];
+
+            if (!selectedCell) {
+                if (clickedPiece !== '') {
+                    selectedCell = { r, c };
+                    statusEl.textContent = pieceMessages[clickedPiece] || 'اختاري المربع الذي تودين النقل إليه ♟️';
+                    renderChessboard();
+                }
+            } else {
+                if (selectedCell.r === r && selectedCell.c === c) {
+                    selectedCell = null;
+                    statusEl.textContent = 'اضغطي على أي قطعة شطرنج لتحريكها أو قراءة رسالتها اللطيفة ✨';
+                } else {
+                    const movingPiece = boardState[selectedCell.r][selectedCell.c];
+                    boardState[r][c] = movingPiece;
+                    boardState[selectedCell.r][selectedCell.c] = '';
+                    selectedCell = null;
+                    statusEl.textContent = 'نقلة جميلة... أمنيتي أن نلعبها معاً وجهاً لوجه قريباً ❤️';
+                }
+                renderChessboard();
+            }
+        }
+
+        function resetMiniChess() {
+            boardState = JSON.parse(JSON.stringify(initialBoard));
+            selectedCell = null;
+            document.getElementById('chess-status').textContent = 'تمت إعادة ترتيب رقعة الشطرنج من جديد ✨';
+            renderChessboard();
+        }
+
+        // ==========================================
+        // 6. Love / Apology Heart Burst Effect
+        // ==========================================
+        function sendLoveBurst() {
+            showToast('وصلت نبضة الاعتذار والحب إلى ملاك ❤️');
+            for (let i = 0; i < 18; i++) {
+                const heart = document.createElement('i');
+                heart.className = 'fa-solid fa-heart fixed z-50 pointer-events-none text-deepRose dark:text-nightRose';
+                heart.style.left = `${20 + Math.random() * 60}vw`;
+                heart.style.bottom = '15vh';
+                heart.style.fontSize = `${14 + Math.random() * 18}px`;
+                heart.style.transition = 'transform 1.8s ease-out, opacity 1.8s ease-out';
+                document.body.appendChild(heart);
+
+                requestAnimationFrame(() => {
+                    heart.style.transform = `translateY(-${200 + Math.random() * 300}px) translateX(${(Math.random() - 0.5) * 140}px) scale(1.3)`;
+                    heart.style.opacity = '0';
+                });
+
+                setTimeout(() => heart.remove(), 1900);
+            }
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            initTheme();
+            createFloatingParticles();
+            initScrollReveal();
+            renderChessboard();
+        };
+    </script>
+</body>
+</html>
